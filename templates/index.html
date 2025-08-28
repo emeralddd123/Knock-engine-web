@@ -50,5 +50,15 @@
 }</pre>
   </div>
 </div>
+
+<script>
+  const form = document.querySelector('form');
+  const predictButton = document.querySelector('button.btn');
+
+  form.addEventListener('submit', () => {
+    predictButton.classList.add('loading');
+    predictButton.disabled = true;
+  });
+</script>
 </body>
 </html>

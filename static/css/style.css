@@ -88,6 +88,33 @@ pre {
   background: var(--primary-hover-color);
 }
 
+.btn.loading {
+  color: transparent; /* Hide the button text */
+  pointer-events: none; /* Prevent multiple clicks */
+  position: relative;
+}
+
+.btn.loading::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  margin-top: -8px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .form-group {
   margin-bottom: 20px;  
 }
