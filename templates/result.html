@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Prediction Result</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Prediction Result</h1>
+
+      <p><strong>Input Data:</strong></p>
+      <pre>{{ input_data }}</pre>
+
+      <p><strong>Analysis:</strong></p>
+      <pre>Probability: {{ "%.4f"|format(result.probability if result.probability is not none else 0) }}
+Risk: {{ result.risk }}
+Source: {{ result.source }}</pre>
+
+      <a href="{{ url_for('home') }}" class="btn">Predict again</a>
+    </div>
+  </div>
+</body>
+</html>

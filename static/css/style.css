@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fira+Code&display=swap');
+
+:root {
+  --background-color: #f4f7f9;
+  --card-background: #ffffff;
+  --text-color: #2d3748;
+  --heading-color: #1a202c;
+  --primary-color: #4299e1;
+  --primary-hover-color: #2b6cb0;
+  --border-color: #e2e8f0;
+  --code-background: #1a202c;
+  --code-text-color: #f7fafc;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 680px;
+  width: 100%;
+}
+
+.card {
+  background: var(--card-background);
+  padding: 28px 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px var(--shadow-color), 0 4px 6px -2px var(--shadow-color);
+  margin-bottom: 24px;
+}
+
+h1 {
+  color: var(--heading-color);
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.6;
+}
+
+p > strong {
+    color: var(--heading-color);
+    font-weight: 500;
+}
+
+pre {
+  background: var(--code-background);
+  color: var(--code-text-color);
+  font-family: 'Fira Code', monospace;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 14px;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--primary-color);
+  color: #fff;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+}
+
+.btn:hover {
+  background: var(--primary-hover-color);
+}
+
+.form-group {
+  margin-bottom: 20px;  
+}
+
+.form-group:last-of-type {
+    margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--heading-color);
+  font-size: 14px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    /* Remove the min-height from the general control */
+}
+
+textarea.form-control {
+    font-family: 'Fira Code', monospace;
+    min-height: 150px; /* Apply min-height only to textareas */
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+}

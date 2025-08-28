@@ -1,0 +1,6 @@
+Flask>=2.0
+joblib
+pandas
+numpy
+scikit-learn
+gunicorn

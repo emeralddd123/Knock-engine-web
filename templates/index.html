@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Knock Risk Demo</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Knock Probability — Demo</h1>
+    <p class="note">Enter the engine parameters below. If equivalence ratio &gt; 2.0, a rule-based override will return <strong>High Risk</strong>.</p>
+
+    {% if error %}
+      <div class="error"><strong>Error:</strong> {{ error }}</div>
+    {% endif %}
+
+    <form action="{{ url_for('predict_page') }}" method="post">
+      <div class="form-group">
+        <label for="equivalence_ratio">Equivalence ratio</label>
+        <input type="number" step="0.1" id="equivalence_ratio" name="equivalence_ratio" class="form-control"
+               value="{{ prev.equivalence_ratio if prev else example.equivalence_ratio }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="air_inlet_mass_flow_rate">Air inlet mass flow rate</label>
+        <input type="number" step="0.001" id="air_inlet_mass_flow_rate" name="air_inlet_mass_flow_rate" class="form-control"
+               value="{{ prev.air_inlet_mass_flow_rate if prev else example.air_inlet_mass_flow_rate }}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="fuel_inlet_mass_flow_rate">Fuel inlet mass flow rate</label>
+        <input type="number" step="0.001" id="fuel_inlet_mass_flow_rate" name="fuel_inlet_mass_flow_rate" class="form-control"
+               value="{{ prev.fuel_inlet_mass_flow_rate if prev else example.fuel_inlet_mass_flow_rate }}" required>
+      </div>
+
+      <button type="submit" class="btn">Predict</button>
+    </form>
+
+    <hr/>
+
+    <p class="note" style="margin-bottom: 10px;"><strong>API usage</strong> — POST JSON to <code>/api/predict</code>.</p>
+    <pre>{
+  "input": {
+    "equivalence_ratio": 1.36,
+    "air_inlet_mass_flow_rate": 0.015,
+    "fuel_inlet_mass_flow_rate": 0.030
+  }
+}</pre>
+  </div>
+</div>
+</body>
+</html>
