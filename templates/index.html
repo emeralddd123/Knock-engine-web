@@ -19,19 +19,19 @@
     <form action="{{ url_for('predict_page') }}" method="post">
       <div class="form-group">
         <label for="equivalence_ratio">Equivalence ratio</label>
-        <input type="number" step="0.1" id="equivalence_ratio" name="equivalence_ratio" class="form-control"
+        <input type="number" step="any" id="equivalence_ratio" name="equivalence_ratio" class="form-control"
                value="{{ prev.equivalence_ratio if prev else example.equivalence_ratio }}" required>
       </div>
 
       <div class="form-group">
         <label for="air_inlet_mass_flow_rate">Air inlet mass flow rate</label>
-        <input type="number" step="0.001" id="air_inlet_mass_flow_rate" name="air_inlet_mass_flow_rate" class="form-control"
+        <input type="number" step="any" id="air_inlet_mass_flow_rate" name="air_inlet_mass_flow_rate" class="form-control"
                value="{{ prev.air_inlet_mass_flow_rate if prev else example.air_inlet_mass_flow_rate }}" required>
       </div>
 
       <div class="form-group">
         <label for="fuel_inlet_mass_flow_rate">Fuel inlet mass flow rate</label>
-        <input type="number" step="0.001" id="fuel_inlet_mass_flow_rate" name="fuel_inlet_mass_flow_rate" class="form-control"
+        <input type="number" step="any" id="fuel_inlet_mass_flow_rate" name="fuel_inlet_mass_flow_rate" class="form-control"
                value="{{ prev.fuel_inlet_mass_flow_rate if prev else example.fuel_inlet_mass_flow_rate }}" required>
       </div>
 
